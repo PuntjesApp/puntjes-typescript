@@ -1639,6 +1639,14 @@ export type UndoGiftCardLoadApiData = {
     idempotency_key: string;
 };
 
+/**
+ * UndoGiftCardRedeemApiData
+ */
+export type UndoGiftCardRedeemApiData = {
+    code: string;
+    idempotency_key: string;
+};
+
 export type LookupCustomerData = {
     body?: never;
     path?: never;
@@ -3820,6 +3828,58 @@ export type RedeemGiftCardResponses = {
 };
 
 export type RedeemGiftCardResponse = RedeemGiftCardResponses[keyof RedeemGiftCardResponses];
+
+export type UndoGiftCardRedeemData = {
+    body: UndoGiftCardRedeemApiData;
+    path?: never;
+    query?: never;
+    url: '/gift-cards/redeem/undo';
+};
+
+export type UndoGiftCardRedeemErrors = {
+    /**
+     * The request is missing something the API needs before it can act.
+     */
+    400: ErrorResponse;
+    /**
+     * The credential is missing, malformed, or not accepted.
+     */
+    401: ErrorResponse;
+    /**
+     * The credential is valid, but this vendor may not do this right now.
+     */
+    403: ErrorResponse;
+    /**
+     * The route, or the record it names, does not exist.
+     */
+    404: ErrorResponse;
+    /**
+     * The body is in a format the API cannot read. Send it as JSON, or as a form.
+     */
+    415: ErrorResponse;
+    /**
+     * The request was understood, and the API refuses to act on it.
+     */
+    422: ErrorResponse;
+    /**
+     * Too many requests. `x-error-codes` names the limit; not every one of them clears by waiting.
+     */
+    429: ErrorResponse;
+    /**
+     * Something went wrong on our side. Quote the request_id when you report it.
+     */
+    500: ErrorResponse;
+};
+
+export type UndoGiftCardRedeemError = UndoGiftCardRedeemErrors[keyof UndoGiftCardRedeemErrors];
+
+export type UndoGiftCardRedeemResponses = {
+    200: {
+        data: GiftCardApiData;
+    };
+};
+
+export type UndoGiftCardRedeemResponse = UndoGiftCardRedeemResponses[keyof UndoGiftCardRedeemResponses];
 
 export type LoadGiftCardData = {
     body: LoadGiftCardApiData;
