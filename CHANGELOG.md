@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.9.0](https://github.com/PuntjesApp/puntjes-typescript/compare/v2.8.0...v2.9.0) (2026-12-13)
+
+
+### Features
+
+* regenerate from puntjes-openapi v2.9.0 ([#43](https://github.com/PuntjesApp/puntjes-typescript/issues/43)) ([20a1ac2](https://github.com/PuntjesApp/puntjes-typescript/commit/20a1ac28e7087ec5edf267bef9d11d5038df56fa))
+
 ## [2.8.0](https://github.com/PuntjesApp/puntjes-typescript/compare/v2.7.0...v2.8.0) (2026-12-02)
 
 
