@@ -954,6 +954,18 @@ export type NthPurchaseCampaignConfigData = {
      * Which shape this is.
      */
     type: 'nth_purchase';
+    /**
+     * The most valid vouchers of this card a customer can hold before the next stamp. Null means no limit.
+     */
+    max_open_vouchers?: number | null;
+    /**
+     * The products that give a stamp, one per unit. Empty with no categories means every purchase gives one.
+     */
+    products?: Array<CampaignProductRuleData>;
+    /**
+     * The product categories that give a stamp, one per unit of a product in them.
+     */
+    categories?: Array<string>;
 };
 
 /**
